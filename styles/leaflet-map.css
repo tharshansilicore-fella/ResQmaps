@@ -1,0 +1,164 @@
+/* Supplemental styles for the Leaflet map view. */
+.leaflet-map-container {
+  min-height: 500px;
+  background: #e8eef1;
+}
+
+.geo-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 10px;
+}
+
+.geo-search-form {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 320px;
+  min-width: 260px;
+}
+
+.geo-search-form .input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.geo-status {
+  min-height: 38px;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.geo-status.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.map-watermark { z-index: 800; }
+
+.map-sample-list {
+  margin-top: 10px;
+  max-height: 190px;
+  overflow: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.leaflet-map-canvas {
+  width: 100%;
+  height: 500px;
+  min-height: 420px;
+  background: #e8eef1;
+  z-index: 1;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+.leaflet-tooltip {
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+.leaflet-map-error {
+  display: grid;
+  min-height: 420px;
+  place-items: center;
+  padding: 24px;
+  color: #7f1d1d;
+  text-align: center;
+}
+
+.map-title-badges,
+.map-inspector-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.map-layer-header {
+  align-items: flex-start;
+}
+
+.map-layer-toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.map-layer-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.map-side-panel,
+.map-inspector-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-inspector-empty,
+.map-inspector-note,
+.map-data-note {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.map-road-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-road-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.map-data-note {
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+}
+
+@media (max-width: 720px) {
+  .leaflet-map-canvas { height: 420px; }
+  .leaflet-map-container { min-height: 420px; }
+}
+
+
+
+

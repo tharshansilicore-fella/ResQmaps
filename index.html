@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResQMap - Geographic Assessment Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/leaflet-map.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Workspace status and safety information -->
+    <header class="top-banner" role="banner">
+      <div class="top-banner__left">
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">RQ</span>
+          <div>
+            <div class="brand__title">ResQMap <span class="badge badge--confirmed">GIS WORKSPACE</span></div>
+            <div class="brand__sub">PromptWars x TechSpark | Geographic Disaster Assessment</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-banner__right">
+        <div class="safety-pill" title="OpenStreetMap geography is connected. No live disaster, road-closure, or AI detection feed is connected.">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>OpenStreetMap Connected | Incident Feeds Not Connected</span>
+        </div>
+        <button id="walkthrough-open-btn" class="btn btn--secondary btn--sm">
+          <span aria-hidden="true">?</span> Guided Tour
+        </button>
+        <button id="reset-demo-btn" class="btn btn--ghost btn--sm" title="Reset sample review decisions and local uploads">
+          Reset Mission
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- Sidebar Navigation -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar__section">
+          <div class="sidebar__label">Assessment Workflow</div>
+          <nav class="nav-list" id="primary-nav">
+            <button class="nav-item is-active" data-view="dashboard">
+              <span class="nav-item__num">1</span>
+              <span class="nav-item__text">Mission Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="upload">
+              <span class="nav-item__num">2</span>
+              <span class="nav-item__text">Media Intake</span>
+            </button>
+            <button class="nav-item" data-view="review">
+              <span class="nav-item__num">3</span>
+              <span class="nav-item__text">Detection Review</span>
+              <span class="nav-item__badge" id="nav-pending-count">0</span>
+            </button>
+            <button class="nav-item" data-view="map">
+              <span class="nav-item__num">4</span>
+              <span class="nav-item__text">Interactive Map</span>
+            </button>
+            <button class="nav-item" data-view="priority">
+              <span class="nav-item__num">5</span>
+              <span class="nav-item__text">Priority Panel</span>
+            </button>
+            <button class="nav-item" data-view="response">
+              <span class="nav-item__num">6</span>
+              <span class="nav-item__text">Response Plan</span>
+            </button>
+            <button class="nav-item" data-view="export">
+              <span class="nav-item__num">7</span>
+              <span class="nav-item__text">Export Records</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar__footer">
+          <div class="disclaimer-box">
+            <strong>Prototype Guardrails</strong>
+            <ul>
+              <li>No live satellite feed or emergency dispatch connected.</li>
+              <li>AI detections are not connected; uploaded media is not automatically analyzed.</li>
+              <li>Locations without GPS EXIF are marked <em>Approximate</em> or <em>User-Provided</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Viewport -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Rendered dynamically by src/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Guided Tour Modal -->
+  <div id="walkthrough-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="walkthrough-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge--demo">5-Step Guide</span>
+          <h2 id="walkthrough-title">ResQMap Hackathon Walkthrough</h2>
+        </div>
+        <button id="walkthrough-close-btn" class="icon-btn" aria-label="Close walkthrough">✕</button>
+      </div>
+      <div class="modal-body" id="walkthrough-body">
+        <!-- Populated by app.js -->
+      </div>
+      <div class="modal-footer">
+        <button id="walkthrough-prev-btn" class="btn btn--ghost btn--sm">Previous</button>
+        <div class="walkthrough-dots" id="walkthrough-dots"></div>
+        <div class="modal-footer__actions">
+          <button id="walkthrough-jump-btn" class="btn btn--secondary btn--sm">Open This Section</button>
+          <button id="walkthrough-next-btn" class="btn btn--primary btn--sm">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-labelledby="title">
+  <title id="title">Aerial drone survey of a flooded neighborhood</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff4f7"/><stop offset="1" stop-color="#f5fbfa"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#59b8d2"/><stop offset="1" stop-color="#19739a"/></linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#sky)"/>
+  <circle cx="488" cy="62" r="28" fill="#f7c873" opacity=".9"/>
+  <path d="M0 160 125 88l91 68 105-95 140 105 84-60 55 28v96H0z" fill="#b9d9d2"/>
+  <path d="M0 196c86-23 132 12 215-3 97-18 151-9 221 2 71 11 101-2 164-23v148H0z" fill="#d6e9db"/>
+  <path d="M0 242c95-29 154-7 230-23s142 15 222 4 112-29 148-42v139H0z" fill="url(#water)"/>
+  <path d="M0 264c111-21 183 10 272-5s191 7 328-24" fill="none" stroke="#a4e2e9" stroke-width="4" opacity=".8"/>
+  <g fill="#f4f2e9" stroke="#9ab8b1" stroke-width="3">
+    <path d="m49 190 48-36 48 36v54H49z"/><path d="m214 174 54-40 55 40v61H214z"/>
+    <path d="m380 199 45-33 47 33v44h-92z"/>
+  </g>
+  <g fill="#7c9f98"><path d="M38 190 97 145l60 45z"/><path d="m202 174 66-49 67 49z"/><path d="m368 199 57-42 59 42z"/></g>
+  <g fill="#7bb08b"><circle cx="175" cy="197" r="17"/><circle cx="348" cy="207" r="15"/><circle cx="539" cy="202" r="19"/></g>
+  <g transform="translate(310 75)" stroke="#173c50" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M0 18 28 7l29 11-29 11z" fill="#f7faf8"/><path d="M13 14 0 2M43 14 57 2M22 23l-9 22M36 23l10 22"/>
+    <path d="M-20 1q20-9 40 0M37 1q20-9 40 0" stroke-width="3"/>
+  </g>
+  <path d="M306 112v37" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="306" cy="152" r="7" fill="#f87171" stroke="#fff" stroke-width="3"/>
+  <rect x="22" y="22" width="138" height="28" rx="14" fill="#fff" opacity=".9"/>
+  <circle cx="40" cy="36" r="5" fill="#0f766e"/><text x="53" y="41" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#173c50">AERIAL SURVEY</text>
+</svg>
+
